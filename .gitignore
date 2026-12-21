@@ -9,3 +9,7 @@ data/
 *.pdf
 !docs/*.pdf
 *Assessment*.pdf
+test-results/
+playwright-report/
+.data/
+seed/models/bracket-high*.glb

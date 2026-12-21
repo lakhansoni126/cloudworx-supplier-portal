@@ -1,0 +1,23 @@
+{
+  "name": "cloudworx-supplier-portal",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "install:all": "npm --prefix apps/api ci && npm --prefix apps/web ci",
+    "dev:all": "concurrently -k -n docs,api,web -c yellow,green,cyan \"npm:dev:docs\" \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:docs": "node scripts/venv-python.mjs -m uvicorn app.main:app --port 8000",
+    "dev:api": "cross-env SEED_DEMO=true npm --prefix apps/api run dev:mem",
+    "dev:web": "npm --prefix apps/web run dev",
+    "test:all": "npm --prefix apps/api test && npm --prefix apps/web test && npm run test:docs",
+    "test:docs": "node scripts/venv-python.mjs -m pytest -q",
+    "lint": "npm --prefix apps/api run lint && npm --prefix apps/web run lint",
+    "e2e": "playwright test",
+    "bench": "node scripts/bench/api.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "autocannon": "^9.0.0",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3"
+  }
+}

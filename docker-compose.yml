@@ -1,0 +1,79 @@
+# One command: docker compose up --build   ->  http://localhost:8080
+services:
+  mongo:
+    image: mongo:7
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports: ["27017:27017"]
+    volumes: ["mongo-data:/data/db"]
+    healthcheck:
+      # initiates the single-node replica set on first boot; healthy once rs.status() works
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try{rs.status().ok}catch(e){rs.initiate({_id:'rs0',members:[{_id:0,host:'mongo:27017'}]}).ok}"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 5s
+
+  docs:
+    build: services/docs
+    environment:
+      PORT: 8000
+      MAX_FILE_MB: ${MAX_UPLOAD_MB:-30}
+      FUZZY_THRESHOLD: ${FUZZY_THRESHOLD:-85}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    depends_on:
+      mongo: { condition: service_healthy }
+      docs: { condition: service_healthy }
+    environment:
+      PORT: 4000
+      # The local demo runs with dev defaults (seed users, dev clock, default JWT secret). Real deployments set NODE_ENV=production + a 32+ byte JWT_SECRET.
+      NODE_ENV: ${NODE_ENV:-development}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      MONGO_URL: mongodb://mongo:27017/supplier_portal?replicaSet=rs0
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-me}
+      JWT_TTL: ${JWT_TTL:-8h}
+      FILES_DIR: /data/files
+      MODELS_DIR: /app/seed/models
+      SAMPLES_DIR: /app/seed/samples
+      DOCS_URL: http://docs:8000
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+      ENABLE_DEV_CLOCK: ${ENABLE_DEV_CLOCK:-true}
+      SEED_ON_START: ${SEED_ON_START:-true}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      WORKER_POLL_MS: ${WORKER_POLL_MS:-1000}
+      APPROVAL_SLA_WORKING_DAYS: ${APPROVAL_SLA_WORKING_DAYS:-2}
+      REMINDER_HOURS_BEFORE: ${REMINDER_HOURS_BEFORE:-24}
+      DEFAULT_RFQ_DAYS: ${DEFAULT_RFQ_DAYS:-21}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-30}
+      REVIEW_THRESHOLD: ${REVIEW_THRESHOLD:-0.8}
+      HOLIDAYS: ${HOLIDAYS:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports: ["4000:4000"]
+    volumes: ["files-data:/data/files"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    depends_on:
+      api: { condition: service_healthy }
+    ports: ["8080:80"]
+
+volumes:
+  mongo-data:
+  files-data:
