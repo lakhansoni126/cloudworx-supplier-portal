@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+__pycache__/
+.venv/
+coverage/
+uploads/
+data/
+*.pdf
+!docs/*.pdf
+*Assessment*.pdf
