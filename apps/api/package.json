@@ -1,0 +1,52 @@
+{
+  "name": "@cloudworx/api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Supplier portal API (Express + TypeScript + MongoDB)",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "dev:mem": "tsx watch src/devMem.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "seed": "tsx src/seed/cli.ts",
+    "gen:model": "tsx scripts/gen-model.ts",
+    "model:optimize": "tsx scripts/gen-model.ts --segments 1024 --out ../../seed/models/bracket-high.glb && npx --yes @gltf-transform/cli optimize ../../seed/models/bracket-high.glb ../../seed/models/bracket-high.opt.glb --compress meshopt --simplify --join false",
+    "pretest": "node scripts/check-clock.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test scripts && node scripts/check-clock.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.10.1",
+    "multer": "^2.5.0",
+    "socket.io": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/compression": "^1.8.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.12",
+    "@types/supertest": "^7.2.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "mongodb-memory-server": "^12.1.0",
+    "socket.io-client": "^4.8.4",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

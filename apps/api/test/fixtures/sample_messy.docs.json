@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "1",
+  "status": "ok",
+  "sheet": "CostBreakdown",
+  "headerRow": 6,
+  "currency": {
+    "field": "currency",
+    "value": "USD",
+    "confidence": 1.0,
+    "reason": "workbook currency USD differs from RFQ currency EUR",
+    "cell": "B4",
+    "raw": "USD"
+  },
+  "columnMap": [
+    {
+      "field": "partNumber",
+      "header": "Part Number",
+      "column": "A",
+      "method": "exact",
+      "score": 100,
+      "confidence": 1.0
+    },
+    {
+      "field": "partName",
+      "header": "Part Name",
+      "column": "B",
+      "method": "exact",
+      "score": 100,
+      "confidence": 1.0
+    },
+    {
+      "field": "material",
+      "header": "Material",
+      "column": "C",
+      "method": "exact",
+      "score": 100,
+      "confidence": 1.0
+    },
+    {
+      "field": "process",
+      "header": "Process",
+      "column": "D",
+      "method": "exact",
+      "score": 100,
+      "confidence": 1.0
+    },
+    {
+      "field": "overhead",
+      "header": "Overhead",
+      "column": "E",
+      "method": "exact",
+      "score": 100,
+      "confidence": 1.0
+    },
+    {
+      "field": "tooling",
+      "header": "Tooling",
+      "column": "F",
+      "method": "exact",
+      "score": 100,
+      "confidence": 1.0
+    },
+    {
+      "field": "logistics",
+      "header": "Logistics",
+      "column": "G",
+      "method": "exact",
+      "score": 100,
+      "confidence": 1.0
+    },
+    {
+      "field": "margin",
+      "header": "Margin",
+      "column": "H",
+      "method": "exact",
+      "score": 100,
+      "confidence": 1.0
+    },
+    {
+      "field": "totalUnitPrice",
+      "header": "Total Unit Price",
+      "column": "I",
+      "method": "exact",
+      "score": 100,
+      "confidence": 1.0
+    }
+  ],
+  "lines": [
+    {
+      "partNumber": "BRK-1001",
+      "row": 7,
+      "fields": [
+        {
+          "field": "partNumber",
+          "value": "BRK-1001",
+          "confidence": 1.0,
+          "reason": null,
+          "cell": "A7",
+          "raw": null
+        },
+        {
+          "field": "partName",
+          "value": "Engine mount bracket",
+          "confidence": 1.0,
+          "reason": null,
+          "cell": "B7",
+          "raw": null
+        },
+        {
+          "field": "material",
+          "value": 12.4,
+          "confidence": 1.0,
+          "reason": null,
+          "cell": "C7",
+          "raw": null
+        },
+        {
+          "field": "process",
+          "value": 6.1,
+          "confidence": 1.0,
+          "reason": null,
+          "cell": "D7",
+          "raw": null
+        },
+        {
+          "field": "overhead",
+          "value": 2.0,
+          "confidence": 1.0,
+          "reason": null,
+          "cell": "E7",
+          "raw": null
+        },
+        {
+          "field": "tooling",
+          "value": null,
+          "confidence": 0.0,
+          "reason": "empty cell",
+          "cell": "F7",
+          "raw": null
+        },
+        {
+          "field": "logistics",
+          "value": 1.85,
+          "confidence": 0.7,
+          "reason": "parsed from text '1,85'",
+          "cell": "G7",
+          "raw": "1,85"
+        },
+        {
+          "field": "margin",
+          "value": 2.5,
+          "confidence": 1.0,
+          "reason": null,
+          "cell": "H7",
+          "raw": null
+        },
+        {
+          "field": "totalUnitPrice",
+          "value": 20.0,
+          "confidence": 0.5,
+          "reason": "components sum to 24.85 but total is 20.0",
+          "cell": "I7",
+          "raw": null
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "code": "MISSING_VALUE",
+      "severity": "error",
+      "field": "tooling",
+      "partNumber": "BRK-1001",
+      "cell": "F7",
+      "message": "tooling: empty cell",
+      "details": {}
+    },
+    {
+      "code": "VALUE_PARSED_FROM_TEXT",
+      "severity": "warning",
+      "field": "logistics",
+      "partNumber": "BRK-1001",
+      "cell": "G7",
+      "message": "logistics: '1,85' parsed as 1.85",
+      "details": {
+        "parsed": 1.85
+      }
+    },
+    {
+      "code": "TOTAL_MISMATCH",
+      "severity": "error",
+      "field": "totalUnitPrice",
+      "partNumber": "BRK-1001",
+      "cell": "I7",
+      "message": "components sum to 24.85 but total is 20.0",
+      "details": {
+        "expected": 24.85,
+        "actual": 20.0
+      }
+    },
+    {
+      "code": "CURRENCY_MISMATCH",
+      "severity": "error",
+      "field": "currency",
+      "partNumber": null,
+      "cell": "B4",
+      "message": "workbook currency USD differs from RFQ currency EUR",
+      "details": {
+        "expected": "EUR",
+        "actual": "USD"
+      }
+    }
+  ],
+  "needsReview": true,
+  "processingMs": 0
+}
