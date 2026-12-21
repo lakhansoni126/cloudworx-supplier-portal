@@ -1,0 +1,84 @@
+{
+  "app": { "name": "Supplier Portal" },
+  "nav": { "main": "Main navigation", "rfqs": "RFQs", "approvals": "Approvals", "suppliers": "Suppliers", "audit": "Audit log", "invitations": "My invitations" },
+  "role": { "buyer": "Buyer", "manager": "Manager", "supplier": "Supplier" },
+  "common": {
+    "loading": "Loading…", "cancel": "Cancel", "close": "Close", "confirm": "Confirm", "save": "Save", "retry": "Retry", "search": "Search",
+    "signOut": "Sign out", "language": "Language", "noData": "Nothing to show", "title": "Title", "part": "Part", "quantity": "Quantity",
+    "currency": "Currency", "deadline": "Deadline", "status": "Status", "supplier": "Supplier", "version": "Version", "round": "Round",
+    "date": "Date", "file": "File", "units": "units",
+    "countdown": "{{d}}d {{h}}h {{m}}m", "overdueBy": "overdue by {{text}}"
+  },
+  "validation": { "required": "This field is required.", "email": "Enter a valid email address." },
+  "login": { "title": "Sign in", "email": "Email", "password": "Password", "submit": "Sign in", "demo": "Demo accounts:" },
+  "clock": { "label": "Simulated clock", "advance": "Advance clock", "customHours": "Hours", "go": "Advance", "jobsRun": "Jobs run: {{jobs}}", "noJobs": "Clock advanced; no jobs were due." },
+  "notifications": { "title_one": "Notifications ({{count}} unread)", "title_other": "Notifications ({{count}} unread)", "empty": "No notifications", "markRead": "Mark as read" },
+  "status": {
+    "rfq": { "draft": "Draft", "pending_bidlist_approval": "Awaiting bid list approval", "approved": "Approved", "sent": "Sent", "closed": "Closed", "award_pending": "Award pending", "awarded": "Awarded", "cancelled": "Cancelled" },
+    "supplier": { "candidate": "Candidate", "approved": "Approved", "active": "Active", "blocked": "Blocked" },
+    "extraction": { "queued": "Queued", "processing": "Processing", "done": "Done", "failed": "Failed" },
+    "quote": { "invited": "Invited", "submitted": "Submitted", "no_response": "No response", "awarded": "Awarded", "not_awarded": "Not awarded" },
+    "approval": { "pending": "Pending", "approved": "Approved", "rejected": "Rejected" },
+    "review": { "pending": "Review pending", "confirmed": "Confirmed" }
+  },
+  "rfqs": { "new": "New RFQ", "number": "RFQ number", "quotes": "Quotes", "createSubmit": "Create and submit for approval" },
+  "rfq": {
+    "bidList": "Bid list", "bidListEmpty": "Select at least one supplier.", "bidListSaved": "Bid list saved", "saveBidList": "Save bid list",
+    "ineligible": "Only Approved or Active suppliers can be invited.", "edit": "Edit", "submitBidList": "Submit bid list for approval",
+    "send": "Send", "sendTitle": "Send RFQ", "sendBody_one": "Send this RFQ to {{count}} supplier? They are notified immediately.", "sendBody_other": "Send this RFQ to {{count}} suppliers? They are notified immediately.",
+    "cancel": "Cancel RFQ", "cancelReason": "Reason", "newRound": "New round", "recommendAward": "Recommend award", "versions": "Versions",
+    "tabs": { "label": "RFQ sections", "quotes": "Quotes", "compare": "Compare", "viewer": "3D & comments", "activity": "Activity" }
+  },
+  "compare": {
+    "review": "Review", "confirmVersion": "Confirm version", "confirmed": "Version confirmed", "accept": "Accept", "original": "Original value",
+    "empty": "empty", "confidence": "confidence {{pct}}%", "notNumber": "Enter a number.", "editHint": "Click a flagged cell to correct it, or accept the extracted value. Every figure must be resolved before confirming.",
+    "legendError": "Error", "legendWarning": "Needs review", "legendCorrected": "Corrected"
+  },
+  "award": {
+    "title": "Recommend award", "noneConfirmed": "No confirmed quote versions yet. Confirm at least one version in the comparison first.",
+    "rationale": "Rationale", "sharesInvalid": "Pick one or two suppliers whose shares add up to exactly 100%.", "submit": "Submit for approval", "submitted": "Award sent for manager approval"
+  },
+  "approvals": {
+    "kind": { "bidlist": "Bid list", "award": "Award" }, "kindCol": "Type", "requestedByCol": "Requested by", "requestedBy": "Requested by {{name}}",
+    "due": "Due", "escalated": "Escalated", "detail": "Approval details", "openRfq": "Open RFQ", "comment": "Comment", "approve": "Approve", "reject": "Reject",
+    "rejectNeedsComment": "A comment is required to reject."
+  },
+  "suppliers": {
+    "country": "Country", "sites": "Sites and codes", "commodities": "Commodities", "noCode": "no code yet", "approve": "Approve", "block": "Block", "unblock": "Unblock",
+    "blockTitle": "Block {{name}}", "reason": "Reason (required)"
+  },
+  "audit": { "action": "Action", "actor": "Actor", "entity": "Entity", "change": "Change", "system": "system", "verify": "Verify chain", "chainOk": "Chain intact ({{count}} entries)", "chainBroken": "Chain broken at entry {{seq}}", "more": "Load more", "end": "End of log" },
+  "invitations": { "latest": "Latest version" },
+  "upload": {
+    "title": "Submit your quote", "template": "Download cost breakdown template", "drop": "Drop your cost breakdown (.xlsx) here", "choose": "Choose file",
+    "limits": "Excel (.xlsx, .xlsm) or PDF, 1 to {{max}} MB. Every upload creates a new version.", "progress": "Upload progress", "blocked": "Uploads are disabled: your account is blocked.",
+    "closed": "Submissions are closed for this RFQ.", "versions": "Your versions", "noVersions": "No versions uploaded yet.", "waitingDocs": "Waiting for the document service, retrying automatically.",
+    "failed": "The file could not be processed.", "flagsSummary": "Checks found {{errors}} errors and {{warnings}} warnings. The buyer will review them.",
+    "otherDocs": "Other documents", "docKind": "Document type", "docUploaded": "Document uploaded",
+    "kinds": { "technical_review": "Technical review", "logistics": "Logistics", "quality": "Quality" }
+  },
+  "viewer": {
+    "toolbar": "Viewer controls", "fit": "Fit to view", "section": "Section", "axis": "Section axis", "sectionPos": "Section position", "explode": "Exploded view",
+    "stats": "Stats", "clickHint": "Click the part to add a pin.", "loading": "Loading 3D model", "loadingPct": "Loading model… {{pct}}%",
+    "slow": "This is taking a while. The connection looks slow; the model is cached after the first load.", "loadError": "Could not load the model ({{message}}).",
+    "renderError": "The 3D view could not start ({{message}}). Your browser may not support WebGL.", "canvas": "3D part viewer", "loadTime": "Load time", "triangles": "Triangles",
+    "threads": "Supplier threads", "notLive": "Comments open once the RFQ is sent."
+  },
+  "comments": { "title": "Comments", "empty": "No comments yet. Click the part to pin one.", "add": "Add comment", "body": "Comment", "post": "Post", "reply": "Reply", "replying": "Replying to a comment.", "pinOn": "Pin on {{node}}.", "removePin": "Remove pin" },
+  "fields": { "partNumber": "Part number", "partName": "Part name", "material": "Material", "process": "Process", "overhead": "Overhead", "tooling": "Tooling", "logistics": "Logistics", "margin": "Margin", "totalUnitPrice": "Total unit price", "currency": "Currency" },
+  "flags": {
+    "UNREADABLE_FILE": "File cannot be read", "UNSUPPORTED_FORMAT": "Unsupported format", "HEADER_NOT_FOUND": "Header row not found", "COLUMN_NOT_FOUND": "Column not found",
+    "COLUMN_RENAMED": "Column renamed, mapped automatically", "MISSING_VALUE": "Missing value", "NON_NUMERIC_VALUE": "Not a number", "VALUE_PARSED_FROM_TEXT": "Parsed from text",
+    "FORMULA_NOT_EVALUATED": "Formula without value", "NEGATIVE_VALUE": "Negative value", "TOTAL_MISMATCH": "Total does not match the parts", "TOTAL_UNVERIFIABLE": "Total cannot be verified",
+    "CURRENCY_MISMATCH": "Currency differs from the RFQ", "CURRENCY_NOT_FOUND": "Currency not found", "CURRENCY_INCONSISTENT": "Inconsistent currency", "PART_NOT_FOUND": "Expected part missing",
+    "UNKNOWN_PART": "Unexpected part", "DUPLICATE_PART": "Duplicate part"
+  },
+  "errors": {
+    "UNAUTHENTICATED": "Wrong email or password, or your session expired.", "FORBIDDEN": "You are not allowed to do this.", "NOT_FOUND": "Not found.",
+    "VALIDATION_ERROR": "Some input is not valid.", "ILLEGAL_TRANSITION": "That status change is not allowed.", "RFQ_CLOSED": "This RFQ is not accepting submissions.",
+    "SUPPLIER_BLOCKED": "This supplier is blocked.", "BIDLIST_INELIGIBLE": "A supplier on the bid list is no longer eligible.", "CONFLICT": "The data changed. Reload and try again.",
+    "FILE_TOO_LARGE": "File is too large (maximum 30 MB).", "FILE_EMPTY": "File is empty.", "UNSUPPORTED_MEDIA_TYPE": "Unsupported file type. Use .xlsx or .pdf.",
+    "SUPPLIER_NOT_ELIGIBLE": "Only Approved or Active suppliers can be on the bid list.", "REVIEW_INCOMPLETE": "Resolve every flagged figure before confirming.",
+    "AWARD_INVALID": "Shares must add up to 100% and each supplier's latest version must be confirmed.", "NETWORK": "Network error. Check your connection."
+  }
+}

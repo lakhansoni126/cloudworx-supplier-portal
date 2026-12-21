@@ -1,0 +1,84 @@
+{
+  "app": { "name": "サプライヤーポータル" },
+  "nav": { "main": "メインナビゲーション", "rfqs": "見積依頼 (RFQ)", "approvals": "承認", "suppliers": "サプライヤー", "audit": "監査ログ", "invitations": "招待一覧" },
+  "role": { "buyer": "バイヤー", "manager": "マネージャー", "supplier": "サプライヤー" },
+  "common": {
+    "loading": "読み込み中…", "cancel": "キャンセル", "close": "閉じる", "confirm": "確定", "save": "保存", "retry": "再試行", "search": "検索",
+    "signOut": "サインアウト", "language": "言語", "noData": "表示するデータがありません", "title": "件名", "part": "部品", "quantity": "数量",
+    "currency": "通貨", "deadline": "締切", "status": "ステータス", "supplier": "サプライヤー", "version": "バージョン", "round": "ラウンド",
+    "date": "日時", "file": "ファイル", "units": "個",
+    "countdown": "{{d}}日 {{h}}時間 {{m}}分", "overdueBy": "{{text}} 超過"
+  },
+  "validation": { "required": "この項目は必須です。", "email": "有効なメールアドレスを入力してください。" },
+  "login": { "title": "サインイン", "email": "メールアドレス", "password": "パスワード", "submit": "サインイン", "demo": "デモアカウント:" },
+  "clock": { "label": "シミュレーション時計", "advance": "時計を進める", "customHours": "時間", "go": "進める", "jobsRun": "実行されたジョブ: {{jobs}}", "noJobs": "時計を進めました。実行対象のジョブはありません。" },
+  "notifications": { "title_other": "通知 (未読 {{count}} 件)", "empty": "通知はありません", "markRead": "既読にする" },
+  "status": {
+    "rfq": { "draft": "下書き", "pending_bidlist_approval": "入札先リスト承認待ち", "approved": "承認済み", "sent": "送信済み", "closed": "締切済み", "award_pending": "発注承認待ち", "awarded": "発注済み", "cancelled": "取消" },
+    "supplier": { "candidate": "候補", "approved": "承認済み", "active": "取引中", "blocked": "ブロック" },
+    "extraction": { "queued": "待機中", "processing": "処理中", "done": "完了", "failed": "失敗" },
+    "quote": { "invited": "招待済み", "submitted": "提出済み", "no_response": "未回答", "awarded": "受注", "not_awarded": "不採用" },
+    "approval": { "pending": "承認待ち", "approved": "承認済み", "rejected": "却下" },
+    "review": { "pending": "確認待ち", "confirmed": "確認済み" }
+  },
+  "rfqs": { "new": "新規RFQ", "number": "RFQ番号", "quotes": "見積", "createSubmit": "作成して承認を依頼" },
+  "rfq": {
+    "bidList": "入札先リスト", "bidListEmpty": "サプライヤーを1社以上選択してください。", "bidListSaved": "入札先リストを保存しました", "saveBidList": "入札先リストを保存",
+    "ineligible": "招待できるのは承認済みまたは取引中のサプライヤーのみです。", "edit": "編集", "submitBidList": "入札先リストの承認を依頼",
+    "send": "送信", "sendTitle": "RFQを送信", "sendBody_other": "このRFQを{{count}}社に送信しますか？ サプライヤーにはすぐに通知されます。",
+    "cancel": "RFQを取り消す", "cancelReason": "理由", "newRound": "新しいラウンド", "recommendAward": "発注を提案", "versions": "バージョン",
+    "tabs": { "label": "RFQのセクション", "quotes": "見積", "compare": "比較", "viewer": "3Dとコメント", "activity": "アクティビティ" }
+  },
+  "compare": {
+    "review": "確認", "confirmVersion": "バージョンを確定", "confirmed": "バージョンを確定しました", "accept": "承認", "original": "元の値",
+    "empty": "空", "confidence": "信頼度 {{pct}}%", "notNumber": "数値を入力してください。", "editHint": "要確認のセルをクリックして修正するか、抽出値を承認してください。確定前にすべての数値を解決する必要があります。",
+    "legendError": "エラー", "legendWarning": "要確認", "legendCorrected": "修正済み"
+  },
+  "award": {
+    "title": "発注を提案", "noneConfirmed": "確定済みの見積バージョンがありません。先に比較画面で確定してください。",
+    "rationale": "理由", "sharesInvalid": "1〜2社を選び、配分の合計をちょうど100%にしてください。", "submit": "承認を依頼", "submitted": "発注案をマネージャーに送信しました"
+  },
+  "approvals": {
+    "kind": { "bidlist": "入札先リスト", "award": "発注" }, "kindCol": "種類", "requestedByCol": "依頼者", "requestedBy": "依頼者: {{name}}",
+    "due": "期限", "escalated": "エスカレーション済み", "detail": "承認の詳細", "openRfq": "RFQを開く", "comment": "コメント", "approve": "承認", "reject": "却下",
+    "rejectNeedsComment": "却下にはコメントが必要です。"
+  },
+  "suppliers": {
+    "country": "国", "sites": "拠点とコード", "commodities": "品目", "noCode": "コード未発行", "approve": "承認", "block": "ブロック", "unblock": "ブロック解除",
+    "blockTitle": "{{name}} をブロック", "reason": "理由 (必須)"
+  },
+  "audit": { "action": "操作", "actor": "実行者", "entity": "対象", "change": "変更", "system": "システム", "verify": "チェーンを検証", "chainOk": "チェーンは正常です ({{count}} 件)", "chainBroken": "エントリ {{seq}} でチェーンが破損しています", "more": "さらに読み込む", "end": "ログの終わり" },
+  "invitations": { "latest": "最新バージョン" },
+  "upload": {
+    "title": "見積を提出", "template": "原価内訳テンプレートをダウンロード", "drop": "原価内訳 (.xlsx) をここにドロップ", "choose": "ファイルを選択",
+    "limits": "Excel (.xlsx, .xlsm) または PDF、1〜{{max}} MB。アップロードごとに新しいバージョンが作成されます。", "progress": "アップロードの進捗", "blocked": "アカウントがブロックされているためアップロードできません。",
+    "closed": "このRFQの提出は締め切られました。", "versions": "提出したバージョン", "noVersions": "まだアップロードがありません。", "waitingDocs": "文書サービスを待機中です。自動的に再試行します。",
+    "failed": "ファイルを処理できませんでした。", "flagsSummary": "チェックの結果、エラー {{errors}} 件、警告 {{warnings}} 件が見つかりました。バイヤーが確認します。",
+    "otherDocs": "その他の書類", "docKind": "書類の種類", "docUploaded": "書類をアップロードしました",
+    "kinds": { "technical_review": "技術レビュー", "logistics": "物流", "quality": "品質" }
+  },
+  "viewer": {
+    "toolbar": "ビューアー操作", "fit": "全体表示", "section": "断面", "axis": "断面の軸", "sectionPos": "断面の位置", "explode": "分解表示",
+    "stats": "統計", "clickHint": "部品をクリックしてピンを追加します。", "loading": "3Dモデルを読み込み中", "loadingPct": "モデルを読み込み中… {{pct}}%",
+    "slow": "時間がかかっています。回線が遅いようです。初回の読み込み後はキャッシュされます。", "loadError": "モデルを読み込めませんでした ({{message}})。",
+    "renderError": "3D表示を開始できませんでした ({{message}})。ブラウザがWebGLに対応していない可能性があります。", "canvas": "3D部品ビューアー", "loadTime": "読み込み時間", "triangles": "三角形数",
+    "threads": "サプライヤー別スレッド", "notLive": "コメントはRFQの送信後に利用できます。"
+  },
+  "comments": { "title": "コメント", "empty": "コメントはまだありません。部品をクリックしてピンを追加できます。", "add": "コメントを追加", "body": "コメント", "post": "投稿", "reply": "返信", "replying": "コメントに返信中です。", "pinOn": "{{node}} にピンを配置。", "removePin": "ピンを外す" },
+  "fields": { "partNumber": "品番", "partName": "品名", "material": "材料費", "process": "加工費", "overhead": "間接費", "tooling": "型費", "logistics": "物流費", "margin": "利益", "totalUnitPrice": "単価合計", "currency": "通貨" },
+  "flags": {
+    "UNREADABLE_FILE": "ファイルを読み取れません", "UNSUPPORTED_FORMAT": "未対応の形式", "HEADER_NOT_FOUND": "見出し行が見つかりません", "COLUMN_NOT_FOUND": "列が見つかりません",
+    "COLUMN_RENAMED": "列名が異なるため自動対応しました", "MISSING_VALUE": "値がありません", "NON_NUMERIC_VALUE": "数値ではありません", "VALUE_PARSED_FROM_TEXT": "テキストから変換",
+    "FORMULA_NOT_EVALUATED": "計算結果のない数式", "NEGATIVE_VALUE": "負の値", "TOTAL_MISMATCH": "合計が内訳と一致しません", "TOTAL_UNVERIFIABLE": "合計を検証できません",
+    "CURRENCY_MISMATCH": "RFQの通貨と異なります", "CURRENCY_NOT_FOUND": "通貨が見つかりません", "CURRENCY_INCONSISTENT": "通貨が一致しません", "PART_NOT_FOUND": "期待する部品がありません",
+    "UNKNOWN_PART": "想定外の部品", "DUPLICATE_PART": "部品が重複しています"
+  },
+  "errors": {
+    "UNAUTHENTICATED": "メールアドレスまたはパスワードが違うか、セッションの期限が切れました。", "FORBIDDEN": "この操作は許可されていません。", "NOT_FOUND": "見つかりません。",
+    "VALIDATION_ERROR": "入力内容に誤りがあります。", "ILLEGAL_TRANSITION": "そのステータス変更は許可されていません。", "RFQ_CLOSED": "このRFQは提出を受け付けていません。",
+    "SUPPLIER_BLOCKED": "このサプライヤーはブロックされています。", "BIDLIST_INELIGIBLE": "入札先リストに対象外のサプライヤーがいます。", "CONFLICT": "データが更新されました。再読み込みしてください。",
+    "FILE_TOO_LARGE": "ファイルが大きすぎます (最大30 MB)。", "FILE_EMPTY": "ファイルが空です。", "UNSUPPORTED_MEDIA_TYPE": "未対応のファイル形式です。.xlsx または .pdf を使用してください。",
+    "SUPPLIER_NOT_ELIGIBLE": "入札先リストに入れられるのは承認済みまたは取引中のサプライヤーのみです。", "REVIEW_INCOMPLETE": "確定する前に、要確認の数値をすべて解決してください。",
+    "AWARD_INVALID": "配分の合計は100%で、各サプライヤーの最新バージョンが確定済みである必要があります。", "NETWORK": "ネットワークエラーです。接続を確認してください。"
+  }
+}

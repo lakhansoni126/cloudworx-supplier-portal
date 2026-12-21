@@ -1,0 +1,84 @@
+{
+  "app": { "name": "सप्लायर पोर्टल" },
+  "nav": { "main": "मुख्य नेविगेशन", "rfqs": "आरएफक्यू (RFQ)", "approvals": "अनुमोदन", "suppliers": "सप्लायर", "audit": "ऑडिट लॉग", "invitations": "मेरे आमंत्रण" },
+  "role": { "buyer": "खरीदार", "manager": "मैनेजर", "supplier": "सप्लायर" },
+  "common": {
+    "loading": "लोड हो रहा है…", "cancel": "रद्द करें", "close": "बंद करें", "confirm": "पुष्टि करें", "save": "सहेजें", "retry": "फिर कोशिश करें", "search": "खोजें",
+    "signOut": "साइन आउट", "language": "भाषा", "noData": "दिखाने के लिए कुछ नहीं", "title": "शीर्षक", "part": "पार्ट", "quantity": "मात्रा",
+    "currency": "मुद्रा", "deadline": "अंतिम तिथि", "status": "स्थिति", "supplier": "सप्लायर", "version": "संस्करण", "round": "राउंड",
+    "date": "तिथि", "file": "फ़ाइल", "units": "इकाइयाँ",
+    "countdown": "{{d}} दिन {{h}} घंटे {{m}} मिनट", "overdueBy": "{{text}} की देरी"
+  },
+  "validation": { "required": "यह फ़ील्ड आवश्यक है।", "email": "सही ईमेल पता दर्ज करें।" },
+  "login": { "title": "साइन इन", "email": "ईमेल", "password": "पासवर्ड", "submit": "साइन इन", "demo": "डेमो खाते:" },
+  "clock": { "label": "सिमुलेटेड घड़ी", "advance": "घड़ी आगे बढ़ाएँ", "customHours": "घंटे", "go": "आगे बढ़ाएँ", "jobsRun": "चलाए गए जॉब: {{jobs}}", "noJobs": "घड़ी आगे बढ़ी; कोई जॉब देय नहीं था।" },
+  "notifications": { "title_one": "सूचनाएँ ({{count}} अपठित)", "title_other": "सूचनाएँ ({{count}} अपठित)", "empty": "कोई सूचना नहीं", "markRead": "पढ़ा हुआ चिह्नित करें" },
+  "status": {
+    "rfq": { "draft": "ड्राफ़्ट", "pending_bidlist_approval": "बिड सूची अनुमोदन की प्रतीक्षा", "approved": "अनुमोदित", "sent": "भेजा गया", "closed": "बंद", "award_pending": "अवार्ड लंबित", "awarded": "अवार्ड दिया गया", "cancelled": "रद्द" },
+    "supplier": { "candidate": "उम्मीदवार", "approved": "अनुमोदित", "active": "सक्रिय", "blocked": "ब्लॉक" },
+    "extraction": { "queued": "कतार में", "processing": "प्रोसेस हो रहा है", "done": "पूर्ण", "failed": "विफल" },
+    "quote": { "invited": "आमंत्रित", "submitted": "जमा किया", "no_response": "कोई उत्तर नहीं", "awarded": "अवार्ड मिला", "not_awarded": "अवार्ड नहीं मिला" },
+    "approval": { "pending": "लंबित", "approved": "अनुमोदित", "rejected": "अस्वीकृत" },
+    "review": { "pending": "समीक्षा लंबित", "confirmed": "पुष्ट" }
+  },
+  "rfqs": { "new": "नया RFQ", "number": "RFQ संख्या", "quotes": "कोटेशन", "createSubmit": "बनाएँ और अनुमोदन के लिए भेजें" },
+  "rfq": {
+    "bidList": "बिड सूची", "bidListEmpty": "कम से कम एक सप्लायर चुनें।", "bidListSaved": "बिड सूची सहेजी गई", "saveBidList": "बिड सूची सहेजें",
+    "ineligible": "केवल अनुमोदित या सक्रिय सप्लायर को आमंत्रित किया जा सकता है।", "edit": "संपादित करें", "submitBidList": "बिड सूची अनुमोदन के लिए भेजें",
+    "send": "भेजें", "sendTitle": "RFQ भेजें", "sendBody_one": "क्या यह RFQ {{count}} सप्लायर को भेजें? उन्हें तुरंत सूचित किया जाएगा।", "sendBody_other": "क्या यह RFQ {{count}} सप्लायरों को भेजें? उन्हें तुरंत सूचित किया जाएगा।",
+    "cancel": "RFQ रद्द करें", "cancelReason": "कारण", "newRound": "नया राउंड", "recommendAward": "अवार्ड की सिफ़ारिश करें", "versions": "संस्करण",
+    "tabs": { "label": "RFQ अनुभाग", "quotes": "कोटेशन", "compare": "तुलना", "viewer": "3D और टिप्पणियाँ", "activity": "गतिविधि" }
+  },
+  "compare": {
+    "review": "समीक्षा", "confirmVersion": "संस्करण की पुष्टि करें", "confirmed": "संस्करण की पुष्टि हुई", "accept": "स्वीकारें", "original": "मूल मान",
+    "empty": "खाली", "confidence": "विश्वसनीयता {{pct}}%", "notNumber": "संख्या दर्ज करें।", "editHint": "चिह्नित सेल पर क्लिक करके सुधारें या निकाले गए मान को स्वीकारें। पुष्टि से पहले हर आँकड़ा हल होना चाहिए।",
+    "legendError": "त्रुटि", "legendWarning": "समीक्षा आवश्यक", "legendCorrected": "सुधारा गया"
+  },
+  "award": {
+    "title": "अवार्ड की सिफ़ारिश", "noneConfirmed": "अभी कोई पुष्ट कोटेशन संस्करण नहीं है। पहले तुलना में कम से कम एक संस्करण की पुष्टि करें।",
+    "rationale": "तर्क", "sharesInvalid": "एक या दो सप्लायर चुनें और हिस्सेदारी का योग ठीक 100% रखें।", "submit": "अनुमोदन के लिए भेजें", "submitted": "अवार्ड मैनेजर के अनुमोदन के लिए भेजा गया"
+  },
+  "approvals": {
+    "kind": { "bidlist": "बिड सूची", "award": "अवार्ड" }, "kindCol": "प्रकार", "requestedByCol": "अनुरोधकर्ता", "requestedBy": "अनुरोधकर्ता: {{name}}",
+    "due": "देय तिथि", "escalated": "एस्केलेट किया गया", "detail": "अनुमोदन विवरण", "openRfq": "RFQ खोलें", "comment": "टिप्पणी", "approve": "अनुमोदित करें", "reject": "अस्वीकार करें",
+    "rejectNeedsComment": "अस्वीकार करने के लिए टिप्पणी आवश्यक है।"
+  },
+  "suppliers": {
+    "country": "देश", "sites": "साइट और कोड", "commodities": "वस्तुएँ", "noCode": "कोड अभी नहीं", "approve": "अनुमोदित करें", "block": "ब्लॉक करें", "unblock": "अनब्लॉक करें",
+    "blockTitle": "{{name}} को ब्लॉक करें", "reason": "कारण (आवश्यक)"
+  },
+  "audit": { "action": "कार्रवाई", "actor": "कर्ता", "entity": "इकाई", "change": "बदलाव", "system": "सिस्टम", "verify": "चेन सत्यापित करें", "chainOk": "चेन सही है ({{count}} प्रविष्टियाँ)", "chainBroken": "प्रविष्टि {{seq}} पर चेन टूटी है", "more": "और लोड करें", "end": "लॉग का अंत" },
+  "invitations": { "latest": "नवीनतम संस्करण" },
+  "upload": {
+    "title": "अपना कोटेशन जमा करें", "template": "कॉस्ट ब्रेकडाउन टेम्पलेट डाउनलोड करें", "drop": "अपना कॉस्ट ब्रेकडाउन (.xlsx) यहाँ छोड़ें", "choose": "फ़ाइल चुनें",
+    "limits": "Excel (.xlsx, .xlsm) या PDF, 1 से {{max}} MB। हर अपलोड एक नया संस्करण बनाता है।", "progress": "अपलोड प्रगति", "blocked": "आपका खाता ब्लॉक है, इसलिए अपलोड बंद हैं।",
+    "closed": "इस RFQ के लिए जमा करना बंद हो चुका है।", "versions": "आपके संस्करण", "noVersions": "अभी कोई संस्करण अपलोड नहीं हुआ।", "waitingDocs": "दस्तावेज़ सेवा की प्रतीक्षा है, अपने आप फिर कोशिश होगी।",
+    "failed": "फ़ाइल प्रोसेस नहीं हो सकी।", "flagsSummary": "जाँच में {{errors}} त्रुटियाँ और {{warnings}} चेतावनियाँ मिलीं। खरीदार इनकी समीक्षा करेगा।",
+    "otherDocs": "अन्य दस्तावेज़", "docKind": "दस्तावेज़ का प्रकार", "docUploaded": "दस्तावेज़ अपलोड हो गया",
+    "kinds": { "technical_review": "तकनीकी समीक्षा", "logistics": "लॉजिस्टिक्स", "quality": "गुणवत्ता" }
+  },
+  "viewer": {
+    "toolbar": "व्यूअर नियंत्रण", "fit": "पूरा दिखाएँ", "section": "सेक्शन", "axis": "सेक्शन अक्ष", "sectionPos": "सेक्शन स्थिति", "explode": "एक्सप्लोडेड व्यू",
+    "stats": "आँकड़े", "clickHint": "पिन जोड़ने के लिए पार्ट पर क्लिक करें।", "loading": "3D मॉडल लोड हो रहा है", "loadingPct": "मॉडल लोड हो रहा है… {{pct}}%",
+    "slow": "इसमें समय लग रहा है। कनेक्शन धीमा लगता है; पहली बार के बाद मॉडल कैश हो जाता है।", "loadError": "मॉडल लोड नहीं हो सका ({{message}})।",
+    "renderError": "3D व्यू शुरू नहीं हो सका ({{message}})। हो सकता है आपका ब्राउज़र WebGL को सपोर्ट न करता हो।", "canvas": "3D पार्ट व्यूअर", "loadTime": "लोड समय", "triangles": "त्रिभुज",
+    "threads": "सप्लायर थ्रेड", "notLive": "RFQ भेजे जाने के बाद टिप्पणियाँ खुलती हैं।"
+  },
+  "comments": { "title": "टिप्पणियाँ", "empty": "अभी कोई टिप्पणी नहीं। पिन लगाने के लिए पार्ट पर क्लिक करें।", "add": "टिप्पणी जोड़ें", "body": "टिप्पणी", "post": "पोस्ट करें", "reply": "जवाब दें", "replying": "एक टिप्पणी का जवाब दिया जा रहा है।", "pinOn": "{{node}} पर पिन।", "removePin": "पिन हटाएँ" },
+  "fields": { "partNumber": "पार्ट नंबर", "partName": "पार्ट का नाम", "material": "सामग्री", "process": "प्रक्रिया", "overhead": "ओवरहेड", "tooling": "टूलिंग", "logistics": "लॉजिस्टिक्स", "margin": "मार्जिन", "totalUnitPrice": "कुल इकाई मूल्य", "currency": "मुद्रा" },
+  "flags": {
+    "UNREADABLE_FILE": "फ़ाइल पढ़ी नहीं जा सकती", "UNSUPPORTED_FORMAT": "असमर्थित फ़ॉर्मैट", "HEADER_NOT_FOUND": "हेडर पंक्ति नहीं मिली", "COLUMN_NOT_FOUND": "कॉलम नहीं मिला",
+    "COLUMN_RENAMED": "कॉलम का नाम अलग था, अपने आप मैप किया गया", "MISSING_VALUE": "मान गायब है", "NON_NUMERIC_VALUE": "संख्या नहीं है", "VALUE_PARSED_FROM_TEXT": "टेक्स्ट से पढ़ा गया",
+    "FORMULA_NOT_EVALUATED": "फ़ॉर्मूला बिना मान के", "NEGATIVE_VALUE": "ऋणात्मक मान", "TOTAL_MISMATCH": "कुल योग घटकों से मेल नहीं खाता", "TOTAL_UNVERIFIABLE": "कुल योग सत्यापित नहीं हो सकता",
+    "CURRENCY_MISMATCH": "मुद्रा RFQ से अलग है", "CURRENCY_NOT_FOUND": "मुद्रा नहीं मिली", "CURRENCY_INCONSISTENT": "मुद्रा में असंगति", "PART_NOT_FOUND": "अपेक्षित पार्ट गायब है",
+    "UNKNOWN_PART": "अप्रत्याशित पार्ट", "DUPLICATE_PART": "पार्ट दोहराया गया"
+  },
+  "errors": {
+    "UNAUTHENTICATED": "ईमेल या पासवर्ड गलत है, या आपका सत्र समाप्त हो गया।", "FORBIDDEN": "आपको यह करने की अनुमति नहीं है।", "NOT_FOUND": "नहीं मिला।",
+    "VALIDATION_ERROR": "कुछ इनपुट सही नहीं है।", "ILLEGAL_TRANSITION": "यह स्थिति बदलाव अनुमत नहीं है।", "RFQ_CLOSED": "यह RFQ अब जमा स्वीकार नहीं कर रहा।",
+    "SUPPLIER_BLOCKED": "यह सप्लायर ब्लॉक है।", "BIDLIST_INELIGIBLE": "बिड सूची का एक सप्लायर अब पात्र नहीं है।", "CONFLICT": "डेटा बदल गया है। पुनः लोड करके फिर कोशिश करें।",
+    "FILE_TOO_LARGE": "फ़ाइल बहुत बड़ी है (अधिकतम 30 MB)।", "FILE_EMPTY": "फ़ाइल खाली है।", "UNSUPPORTED_MEDIA_TYPE": "असमर्थित फ़ाइल प्रकार। .xlsx या .pdf का उपयोग करें।",
+    "SUPPLIER_NOT_ELIGIBLE": "बिड सूची में केवल अनुमोदित या सक्रिय सप्लायर हो सकते हैं।", "REVIEW_INCOMPLETE": "पुष्टि से पहले हर चिह्नित आँकड़ा हल करें।",
+    "AWARD_INVALID": "हिस्सेदारी का योग 100% होना चाहिए और हर सप्लायर का नवीनतम संस्करण पुष्ट होना चाहिए।", "NETWORK": "नेटवर्क त्रुटि। अपना कनेक्शन जाँचें।"
+  }
+}
