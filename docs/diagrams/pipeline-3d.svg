@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 190" width="1000" height="190" font-family="Segoe UI, Arial, Helvetica, sans-serif"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2d3748"/></marker><marker id="arrs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2d3748"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#2d3748" stroke-width="1.5"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><text x="500.0" y="22.0" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a202c">3D pipeline: 80 MB CAD export -&gt; web-ready model (runs once per part revision, in the model worker)</text>
+<rect x="20.0" y="40" width="141.66666666666666" height="110" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="90.8" y="57.0" font-size="12.0" font-weight="bold" text-anchor="middle" fill="#1a202c">Ingest</text>
+<text x="90.8" y="73.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">GLB/glTF from PLM</text>
+<text x="90.8" y="87.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">keep source in store</text>
+<text x="90.8" y="101.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">stable node names =</text>
+<text x="90.8" y="115.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">PLM occurrence ids</text>
+<rect x="183.66666666666666" y="40" width="141.66666666666666" height="110" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="254.5" y="57.0" font-size="12.0" font-weight="bold" text-anchor="middle" fill="#1a202c">Clean</text>
+<text x="254.5" y="73.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">dedup, weld, prune</text>
+<text x="254.5" y="87.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">join by material</text>
+<text x="254.5" y="101.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">instance repeats</text>
+<text x="254.5" y="115.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">(bolts, fasteners)</text>
+<path d="M161.7,95.0 L181.7,95.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="347.3333333333333" y="40" width="141.66666666666666" height="110" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="418.2" y="57.0" font-size="12.0" font-weight="bold" text-anchor="middle" fill="#1a202c">Simplify + LOD</text>
+<text x="418.2" y="73.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">meshopt simplify</text>
+<text x="418.2" y="87.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">LOD0 &lt;= 1.5 M tris</text>
+<text x="418.2" y="101.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">LOD1 ~300 k</text>
+<text x="418.2" y="115.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">preview ~50 k</text>
+<path d="M325.3,95.0 L345.3,95.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="511.0" y="40" width="141.66666666666666" height="110" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="581.8" y="57.0" font-size="12.0" font-weight="bold" text-anchor="middle" fill="#1a202c">Compress</text>
+<text x="581.8" y="73.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">quantize + Meshopt</text>
+<text x="581.8" y="87.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">(EXT_meshopt)</text>
+<text x="581.8" y="101.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">KTX2 textures</text>
+<text x="581.8" y="115.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">(ETC1S / UASTC)</text>
+<path d="M489.0,95.0 L509.0,95.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="674.6666666666666" y="40" width="141.66666666666666" height="110" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="745.5" y="57.0" font-size="12.0" font-weight="bold" text-anchor="middle" fill="#1a202c">Publish</text>
+<text x="745.5" y="73.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">preview &lt;= 2 MB,</text>
+<text x="745.5" y="87.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">full &lt;= 12 MB</text>
+<text x="745.5" y="101.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">ETag, gzip, cache</text>
+<text x="745.5" y="115.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">record size/tris</text>
+<path d="M652.7,95.0 L672.7,95.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="838.3333333333333" y="40" width="141.66666666666666" height="110" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="909.2" y="57.0" font-size="12.0" font-weight="bold" text-anchor="middle" fill="#1a202c">View (built)</text>
+<text x="909.2" y="73.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">R3F, demand frames</text>
+<text x="909.2" y="87.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">DPR cap 1.5</text>
+<text x="909.2" y="101.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">pins in node-local</text>
+<text x="909.2" y="115.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">coordinates</text>
+<path d="M816.3,95.0 L836.3,95.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="20.0" y="175.0" font-size="11" font-weight="normal" text-anchor="start" fill="#4a5568">Part C ships a 0.4 MB generated model and an optimisation script; the full pipeline is the production design.</text></svg>

@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1160" width="1000" height="1160" font-family="Segoe UI, Arial, Helvetica, sans-serif"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2d3748"/></marker><marker id="arrs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2d3748"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#2d3748" stroke-width="1.5"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><text x="500.0" y="24.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a202c">B1. Supplier Portal: production architecture (protocol on every connection)</text>
+<rect x="20" y="40" width="960" height="92" rx="10" fill="none" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray="10 5"/>
+<text x="30.0" y="56.0" font-size="12" font-weight="bold" text-anchor="start" fill="#2b6cb0">Internet (supplier offices, slow links)</text>
+<rect x="360" y="66" width="280" height="56" rx="6" fill="#ffffff" stroke="#1a202c" stroke-width="1.4"/>
+<text x="500.0" y="83.0" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1a202c">Supplier browser</text>
+<text x="500.0" y="99.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">React SPA + three.js viewer</text>
+<rect x="700" y="66" width="250" height="56" rx="6" fill="#ffffff" stroke="#1a202c" stroke-width="1.4"/>
+<text x="825.0" y="83.0" font-size="12.0" font-weight="bold" text-anchor="middle" fill="#1a202c">Supplier e-mail client</text>
+<text x="825.0" y="99.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">gets links only, no quote data;</text>
+<text x="825.0" y="113.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">sent by client mail server (SMTP/TLS)</text>
+<rect x="20" y="148" width="960" height="96" rx="10" fill="#fff5f5" stroke="#c53030" stroke-width="1.6" stroke-dasharray="10 5"/>
+<text x="30.0" y="164.0" font-size="12" font-weight="bold" text-anchor="start" fill="#c53030">Client DMZ: supplier-facing edge</text>
+<rect x="360" y="172" width="280" height="62" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="500.0" y="189.0" font-size="12.0" font-weight="bold" text-anchor="middle" fill="#1a202c">Edge reverse proxy / WAF</text>
+<text x="500.0" y="205.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">TLS termination, IP + rate limits,</text>
+<text x="500.0" y="219.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">body size cap, only /, /api, /socket.io, /auth</text>
+<rect x="20" y="262" width="960" height="610" rx="10" fill="none" stroke="#2f855a" stroke-width="1.6" stroke-dasharray="10 5"/>
+<text x="30.0" y="278.0" font-size="12" font-weight="bold" text-anchor="start" fill="#2f855a">Client internal network (no public cloud, no external AI)</text>
+<rect x="40" y="290" width="200" height="56" rx="6" fill="#ffffff" stroke="#1a202c" stroke-width="1.4"/>
+<text x="140.0" y="307.0" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1a202c">Staff browser</text>
+<text x="140.0" y="323.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">200 internal users</text>
+<rect x="360" y="290" width="280" height="56" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="500.0" y="307.0" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1a202c">Ingress: nginx</text>
+<text x="500.0" y="323.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">SPA static files, /api and /socket.io proxy</text>
+<rect x="740" y="290" width="220" height="62" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="850.0" y="307.0" font-size="12.0" font-weight="bold" text-anchor="middle" fill="#1a202c">Identity broker (Keycloak)</text>
+<text x="850.0" y="323.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">staff realm: client directory</text>
+<text x="850.0" y="337.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">supplier realm: local + MFA</text>
+<rect x="220" y="410" width="280" height="72" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="360.0" y="427.0" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1a202c">Express API (x2, stateless)</text>
+<text x="360.0" y="443.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">REST + socket.io, authN/Z,</text>
+<text x="360.0" y="457.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">supplier scoping, audit in same tx</text>
+<rect x="560" y="410" width="300" height="72" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="710.0" y="427.0" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1a202c">Job worker (x2)</text>
+<text x="710.0" y="443.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">Mongo-backed jobs: reminder, close,</text>
+<text x="710.0" y="457.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">escalation, extract, e-mail, PLM/ERP sync</text>
+<rect x="40" y="560" width="190" height="62" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="135.0" y="577.0" font-size="12.0" font-weight="bold" text-anchor="middle" fill="#1a202c">AV scanner</text>
+<text x="135.0" y="593.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">ClamAV clamd, internal</text>
+<text x="135.0" y="607.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">signature mirror</text>
+<rect x="260" y="560" width="230" height="62" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="375.0" y="577.0" font-size="12.0" font-weight="bold" text-anchor="middle" fill="#1a202c">Document service</text>
+<text x="375.0" y="593.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">FastAPI: xlsx parse, map, validate;</text>
+<text x="375.0" y="607.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">OCR + PDF path</text>
+<rect x="520" y="560" width="220" height="62" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="630.0" y="577.0" font-size="12.0" font-weight="bold" text-anchor="middle" fill="#1a202c">AI inference (GPU)</text>
+<text x="630.0" y="593.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">vLLM: vision-language model,</text>
+<text x="630.0" y="607.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">OpenAI-style HTTP API</text>
+<rect x="770" y="560" width="160" height="62" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="850.0" y="577.0" font-size="12.0" font-weight="bold" text-anchor="middle" fill="#1a202c">3D model pipeline</text>
+<text x="850.0" y="593.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">gltf-transform: LOD,</text>
+<text x="850.0" y="607.0" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#2d3748">Meshopt, KTX2</text>
+<rect x="120" y="700" width="300" height="70" rx="6" fill="#eaf7ee" stroke="#2f855a" stroke-width="1.4"/>
+<text x="270.0" y="717.0" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1a202c">MongoDB 7 replica set (3 nodes)</text>
+<text x="270.0" y="733.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">system of record, jobs, hash-chained</text>
+<text x="270.0" y="747.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">audit; majority writes, transactions</text>
+<rect x="470" y="700" width="280" height="70" rx="6" fill="#eaf7ee" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="610.0" y="717.0" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1a202c">Object store (MinIO, S3 API)</text>
+<text x="610.0" y="733.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">quarantine / documents / models;</text>
+<text x="610.0" y="747.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">SSE encryption, object lock</text>
+<rect x="780" y="700" width="150" height="62" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="855.0" y="717.0" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1a202c">Monitoring</text>
+<text x="855.0" y="733.0" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#2d3748">Prometheus, Grafana,</text>
+<text x="855.0" y="747.0" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#2d3748">Loki, Alertmanager</text>
+<rect x="780" y="784" width="150" height="52" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="855.0" y="801.0" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1a202c">Backup storage</text>
+<text x="855.0" y="817.0" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#2d3748">PBM PITR, file copies</text>
+<rect x="20" y="890" width="960" height="90" rx="10" fill="#f7f7f7" stroke="#4a5568" stroke-width="1.6" stroke-dasharray="10 5"/>
+<text x="30.0" y="906.0" font-size="12" font-weight="bold" text-anchor="start" fill="#4a5568"></text>
+<text x="622.0" y="906.0" font-size="11" font-weight="bold" text-anchor="start" fill="#4a5568">Client systems: read-only, allow-listed</text>
+<rect x="45" y="914" width="200" height="56" rx="6" fill="#f2f2f2" stroke="#4a5568" stroke-width="1.4"/>
+<text x="145.0" y="931.0" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1a202c">PLM</text>
+<text x="145.0" y="947.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">part requirements, CAD</text>
+<rect x="275" y="914" width="200" height="56" rx="6" fill="#f2f2f2" stroke="#4a5568" stroke-width="1.4"/>
+<text x="375.0" y="931.0" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1a202c">ERP</text>
+<text x="375.0" y="947.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">supplier + purchase data</text>
+<rect x="505" y="914" width="200" height="56" rx="6" fill="#f2f2f2" stroke="#4a5568" stroke-width="1.4"/>
+<text x="605.0" y="931.0" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1a202c">SMTP relay</text>
+<text x="605.0" y="947.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">client mail server</text>
+<rect x="735" y="914" width="220" height="56" rx="6" fill="#f2f2f2" stroke="#4a5568" stroke-width="1.4"/>
+<text x="845.0" y="931.0" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1a202c">Corporate directory</text>
+<text x="845.0" y="947.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#2d3748">AD / Entra ID</text>
+<path d="M500.0,122.0 L500.0,172.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="424.7" y="131.5" width="150.7" height="13.5" fill="#ffffff" fill-opacity="0.92"/>
+<text x="500.0" y="141.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#4a5568">HTTPS 443 + WSS (TLS 1.2+)</text>
+<path d="M500.0,234.0 L500.0,290.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="441.4" y="250.5" width="117.3" height="13.5" fill="#ffffff" fill-opacity="0.92"/>
+<text x="500.0" y="260.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#4a5568">HTTPS (re-encrypted)</text>
+<path d="M640.0,203.0 L850.0,203.0 L850.0,290.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="664.1" y="188.5" width="161.8" height="13.5" fill="#ffffff" fill-opacity="0.92"/>
+<text x="745.0" y="198.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#4a5568">HTTPS /auth (supplier login)</text>
+<path d="M240.0,318.0 L360.0,318.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="255.3" y="302.5" width="89.5" height="13.5" fill="#ffffff" fill-opacity="0.92"/>
+<text x="300.0" y="312.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#4a5568">HTTPS 443 + WSS</text>
+<path d="M180.0,346.0 L180.0,366.0 L720.0,366.0 L720.0,330.0 L740.0,330.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="216.3" y="360.5" width="167.4" height="13.5" fill="#ffffff" fill-opacity="0.92"/>
+<text x="300.0" y="370.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#4a5568">OIDC code flow + PKCE (HTTPS)</text>
+<path d="M900.0,352.0 L900.0,392.0 L470.0,392.0 L470.0,410.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="614.7" y="386.5" width="150.7" height="13.5" fill="#ffffff" fill-opacity="0.92"/>
+<text x="690.0" y="396.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#4a5568">JWKS / token check (HTTPS)</text>
+<path d="M440.0,346.0 L440.0,410.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="332.8" y="376.5" width="106.2" height="13.5" fill="#ffffff" fill-opacity="0.92"/>
+<text x="436.0" y="386.0" font-size="10.5" font-weight="normal" text-anchor="end" fill="#4a5568">HTTP/1.1 + WS, TLS</text>
+<path d="M500.0,446.0 L560.0,446.0" fill="none" stroke="#2d3748" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<rect x="505.8" y="461.0" width="48.4" height="13.0" fill="#ffffff" fill-opacity="0.92"/>
+<text x="530.0" y="470.0" font-size="10" font-weight="normal" text-anchor="middle" fill="#4a5568">via jobs</text>
+<path d="M240.0,482.0 L240.0,530.0 L135.0,530.0 L135.0,560.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="145.5" y="516.5" width="83.9" height="13.5" fill="#ffffff" fill-opacity="0.92"/>
+<text x="187.5" y="526.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#4a5568">clamd TCP 3310</text>
+<path d="M300.0,482.0 L300.0,700.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="301.0" y="641.5" width="122.9" height="13.5" fill="#ffffff" fill-opacity="0.92"/>
+<text x="304.0" y="651.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#4a5568">Mongo wire 27017, TLS</text>
+<path d="M450.0,482.0 L450.0,515.0 L560.0,515.0 L560.0,700.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="565.8" y="658.5" width="78.3" height="13.5" fill="#ffffff" fill-opacity="0.92"/>
+<text x="605.0" y="668.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#4a5568">S3 over HTTPS</text>
+<path d="M640.0,482.0 L640.0,535.0 L400.0,535.0 L400.0,560.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="423.4" y="521.5" width="145.1" height="13.5" fill="#ffffff" fill-opacity="0.92"/>
+<text x="496.0" y="531.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#4a5568">HTTP POST /extract (mTLS)</text>
+<path d="M490.0,600.0 L520.0,600.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="430.4" y="636.0" width="149.1" height="13.0" fill="#ffffff" fill-opacity="0.92"/>
+<text x="505.0" y="645.0" font-size="10" font-weight="normal" text-anchor="middle" fill="#4a5568">HTTP /v1/chat (JSON schema)</text>
+<path d="M830.0,482.0 L830.0,560.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="831.0" y="511.5" width="50.5" height="13.5" fill="#ffffff" fill-opacity="0.92"/>
+<text x="834.0" y="521.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#4a5568">job + S3</text>
+<path d="M700.0,482.0 L700.0,500.0 L760.0,500.0 L760.0,690.0 L420.0,690.0 L420.0,700.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="730.5" y="511.0" width="59.0" height="13.0" fill="#ffffff" fill-opacity="0.92"/>
+<text x="760.0" y="520.0" font-size="10" font-weight="normal" text-anchor="middle" fill="#4a5568">Mongo wire</text>
+<path d="M855.0,762.0 L855.0,784.0" fill="none" stroke="#2d3748" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<path d="M860.0,460.0 L945.0,460.0 L945.0,870.0 L605.0,870.0 L605.0,914.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M605.0,870.0 L375.0,870.0 L375.0,914.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M375.0,870.0 L145.0,870.0 L145.0,914.0" fill="none" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="73.1" y="853.0" width="143.8" height="13.0" fill="#ffffff" fill-opacity="0.92"/>
+<text x="145.0" y="862.0" font-size="10" font-weight="normal" text-anchor="middle" fill="#4a5568">PLM REST, HTTPS, read-only</text>
+<rect x="300.4" y="853.0" width="149.1" height="13.0" fill="#ffffff" fill-opacity="0.92"/>
+<text x="375.0" y="862.0" font-size="10" font-weight="normal" text-anchor="middle" fill="#4a5568">ERP OData, HTTPS, read-only</text>
+<rect x="557.0" y="853.0" width="96.1" height="13.0" fill="#ffffff" fill-opacity="0.92"/>
+<text x="605.0" y="862.0" font-size="10" font-weight="normal" text-anchor="middle" fill="#4a5568">SMTP 587 STARTTLS</text>
+<path d="M960.0,321.0 L970.0,321.0 L970.0,900.0 L900.0,900.0 L900.0,914.0" fill="none" stroke="#2d3748" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<rect x="914.0" y="631.0" width="59.0" height="13.0" fill="#ffffff" fill-opacity="0.92"/>
+<text x="970.0" y="640.0" font-size="10" font-weight="normal" text-anchor="end" fill="#4a5568">federation</text>
+<rect x="903.4" y="644.0" width="69.6" height="13.0" fill="#ffffff" fill-opacity="0.92"/>
+<text x="970.0" y="653.0" font-size="10" font-weight="normal" text-anchor="end" fill="#4a5568">OIDC / LDAPS</text>
+<rect x="40" y="1000" width="26" height="14" rx="3" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="74.0" y="1011.0" font-size="11" font-weight="normal" text-anchor="start" fill="#1a202c">Built and running in Part C (docker compose): web/nginx, API + worker (one process), docs service, MongoDB (1-node replica set)</text>
+<rect x="40" y="1020" width="26" height="14" rx="3" fill="#eaf7ee" stroke="#2f855a" stroke-width="1.4"/>
+<text x="74.0" y="1031.0" font-size="11" font-weight="normal" text-anchor="start" fill="#1a202c">Data store built in Part C (Part C files: local volume instead of MinIO)</text>
+<rect x="40" y="1040" width="26" height="14" rx="3" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="74.0" y="1051.0" font-size="11" font-weight="normal" text-anchor="start" fill="#1a202c">Production design only (not built in Part C)</text>
+<rect x="40" y="1060" width="26" height="14" rx="3" fill="#f2f2f2" stroke="#4a5568" stroke-width="1.4"/>
+<text x="74.0" y="1071.0" font-size="11" font-weight="normal" text-anchor="start" fill="#1a202c">Existing client system</text>
+<text x="40.0" y="1100.0" font-size="11" font-weight="normal" text-anchor="start" fill="#4a5568">Every internal hop is TLS. Monitoring scrapes /metrics (HTTP) on every service and receives logs; omitted as arrows for legibility.</text>
+<text x="40.0" y="1118.0" font-size="11" font-weight="normal" text-anchor="start" fill="#4a5568">Supplier accounts never touch the corporate directory. Staff and supplier tokens come from different realms with different signing keys.</text>
+<text x="40.0" y="1136.0" font-size="11" font-weight="normal" text-anchor="start" fill="#4a5568">Ports in the Part C demo: web 8080, api 4000, docs 8000, mongo 27017. In production only the edge publishes 443 to the internet.</text></svg>

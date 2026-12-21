@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760" font-family="Segoe UI, Arial, Helvetica, sans-serif"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2d3748"/></marker><marker id="arrs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2d3748"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#2d3748" stroke-width="1.5"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><text x="500.0" y="24.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a202c">MongoDB collections: embedded parts in the box, references as arrows</text>
+<rect x="20" y="44" width="230" height="102" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<rect x="20" y="44" width="230" height="22" rx="6" fill="#2b6cb0"/>
+<text x="28.0" y="60.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">suppliers</text>
+<text x="28.0" y="81.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">state: candidate|approved|active|blocked</text>
+<text x="28.0" y="95.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">stateBeforeBlock?, blockedReason?</text>
+<text x="28.0" y="109.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">sites[] {siteId, city, supplierCode}</text>
+<text x="28.0" y="123.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">contacts[], commodities[]</text>
+<text x="28.0" y="137.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">idx: {state, name}</text>
+<rect x="20" y="190" width="230" height="74" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<rect x="20" y="190" width="230" height="22" rx="6" fill="#2b6cb0"/>
+<text x="28.0" y="206.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">users</text>
+<text x="28.0" y="227.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">email (unique), role, supplierId?</text>
+<text x="28.0" y="241.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">locale, passwordHash (Part C only)</text>
+<text x="28.0" y="255.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">idx: {email} uniq, {supplierId}</text>
+<rect x="20" y="300" width="230" height="74" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<rect x="20" y="300" width="230" height="22" rx="6" fill="#2b6cb0"/>
+<text x="28.0" y="316.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">parts (PLM snapshot)</text>
+<text x="28.0" y="337.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">partNumber (uniq), revision, plmRef</text>
+<text x="28.0" y="351.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">model {fileName, sizeBytes, triangles}</text>
+<text x="28.0" y="365.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">prod: syncedAt, lods[]</text>
+<rect x="290" y="44" width="250" height="130" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<rect x="290" y="44" width="250" height="22" rx="6" fill="#2b6cb0"/>
+<text x="298.0" y="60.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">rfqs</text>
+<text x="298.0" y="81.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">number (uniq), status, round, currency</text>
+<text x="298.0" y="95.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">deadlineAt (UTC instant), quantity</text>
+<text x="298.0" y="109.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">partsSnapshot[] (copied, not referenced)</text>
+<text x="298.0" y="123.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">bidList[] {supplierId, addedBy}</text>
+<text x="298.0" y="137.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">bidListApprovalId?, awardId?, buyerId</text>
+<text x="298.0" y="151.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">idx: {bidList.supplierId, status}</text>
+<text x="298.0" y="165.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">idx: {status, _id:-1}</text>
+<rect x="290" y="230" width="250" height="116" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<rect x="290" y="230" width="250" height="22" rx="6" fill="#2b6cb0"/>
+<text x="298.0" y="246.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">quotes (= invitation)</text>
+<text x="298.0" y="267.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">rfqId, supplierId (uniq pair)</text>
+<text x="298.0" y="281.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">status: invited|submitted|no_response|</text>
+<text x="298.0" y="295.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">  awarded|not_awarded</text>
+<text x="298.0" y="309.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">latestVersionId, latestVersionNo</text>
+<text x="298.0" y="323.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">documents[] {fileId, kind}</text>
+<text x="298.0" y="337.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">idx: {supplierId, createdAt:-1}</text>
+<rect x="580" y="44" width="400" height="130" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<rect x="580" y="44" width="400" height="22" rx="6" fill="#2b6cb0"/>
+<text x="588.0" y="60.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">quoteVersions (immutable after write)</text>
+<text x="588.0" y="81.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">quoteId, rfqId, supplierId, versionNo, round, fileId</text>
+<text x="588.0" y="95.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">extraction {status, attempts, lastError, durationMs}</text>
+<text x="588.0" y="109.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">result {currency, columnMap[], lines[].fields[], flags[]}  never edited</text>
+<text x="588.0" y="123.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">corrections[] {partNumber, field, originalValue, value, by, at}</text>
+<text x="588.0" y="137.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">review {status: pending|confirmed, confirmedBy}</text>
+<text x="588.0" y="151.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">needsReview, pendingCount, totals, rawTotals (for lists)</text>
+<text x="588.0" y="165.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">idx: {quoteId, versionNo} uniq; {rfqId, supplierId, versionNo:-1}</text>
+<rect x="580" y="200" width="190" height="88" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<rect x="580" y="200" width="190" height="22" rx="6" fill="#2b6cb0"/>
+<text x="588.0" y="216.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">files (metadata)</text>
+<text x="588.0" y="237.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">supplierId, rfqId, quoteId, kind</text>
+<text x="588.0" y="251.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">sha256, sizeBytes, storagePath</text>
+<text x="588.0" y="265.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">= {supplierId}/{fileId}</text>
+<text x="588.0" y="279.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">prod: scan {status, engine}</text>
+<rect x="790" y="200" width="190" height="88" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<rect x="790" y="200" width="190" height="22" rx="6" fill="#2b6cb0"/>
+<text x="798.0" y="216.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">comments</text>
+<text x="798.0" y="237.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">rfqId, partId, supplierId</text>
+<text x="798.0" y="251.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">  (thread key), authorRole, body</text>
+<text x="798.0" y="265.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">pin {nodeName, point, normal}</text>
+<text x="798.0" y="279.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">idx: {rfqId, supplierId, createdAt}</text>
+<rect x="290" y="400" width="250" height="102" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<rect x="290" y="400" width="250" height="22" rx="6" fill="#2b6cb0"/>
+<text x="298.0" y="416.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">approvals</text>
+<text x="298.0" y="437.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">kind: bidlist|award, rfqId, targetId</text>
+<text x="298.0" y="451.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">status, dueAt (working days)</text>
+<text x="298.0" y="465.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">escalated, escalatedAt, decidedBy</text>
+<text x="298.0" y="479.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">prod: steps[] {role, assignee, dueAt}</text>
+<text x="298.0" y="493.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">idx: {status, dueAt}, {rfqId}</text>
+<rect x="580" y="330" width="190" height="88" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<rect x="580" y="330" width="190" height="22" rx="6" fill="#2b6cb0"/>
+<text x="588.0" y="346.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">awards</text>
+<text x="588.0" y="367.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">rfqId, round, rationale</text>
+<text x="588.0" y="381.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">splits[] {supplierId,</text>
+<text x="588.0" y="395.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">  quoteVersionId, sharePct}</text>
+<text x="588.0" y="409.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">status, approvalId</text>
+<rect x="790" y="330" width="190" height="102" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<rect x="790" y="330" width="190" height="22" rx="6" fill="#2b6cb0"/>
+<text x="798.0" y="346.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">auditLog (append-only)</text>
+<text x="798.0" y="367.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">seq (uniq), at, actor, action</text>
+<text x="798.0" y="381.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">entity {type, id}, from, to</text>
+<text x="798.0" y="395.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">rfqId?, supplierId?, data</text>
+<text x="798.0" y="409.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">prevHash, hash = sha256(...)</text>
+<text x="798.0" y="423.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">idx: {seq}, {rfqId, seq}</text>
+<rect x="20" y="410" width="230" height="88" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<rect x="20" y="410" width="230" height="22" rx="6" fill="#2b6cb0"/>
+<text x="28.0" y="426.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">jobs</text>
+<text x="28.0" y="447.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">type, runAt, status, attempts</text>
+<text x="28.0" y="461.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">maxAttempts, lockedUntil</text>
+<text x="28.0" y="475.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">dedupeKey (uniq), payload</text>
+<text x="28.0" y="489.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">idx: {status, runAt}</text>
+<rect x="20" y="530" width="230" height="88" rx="6" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<rect x="20" y="530" width="230" height="22" rx="6" fill="#2b6cb0"/>
+<text x="28.0" y="546.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">notifications, counters, settings</text>
+<text x="28.0" y="567.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">notifications: userId, channel</text>
+<text x="28.0" y="581.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">  inapp|email (outbox)</text>
+<text x="28.0" y="595.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">counters: audit seq + lastHash,</text>
+<text x="28.0" y="609.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">  rfqNumber, supplierCode</text>
+<rect x="290" y="560" width="250" height="88" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="290" y="560" width="250" height="22" rx="6" fill="#c05621"/>
+<text x="298.0" y="576.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">registrations (production)</text>
+<text x="298.0" y="597.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">supplierId, dueAt (30 days)</text>
+<text x="298.0" y="611.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">steps{company, sites, bank, contacts,</text>
+<text x="298.0" y="625.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">  commodities, documents, review}</text>
+<text x="298.0" y="639.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">  each {status, data, review OK/NOT_OK}</text>
+<rect x="580" y="470" width="190" height="74" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="580" y="470" width="190" height="22" rx="6" fill="#c05621"/>
+<text x="588.0" y="486.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">assessments (production)</text>
+<text x="588.0" y="507.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">supplierId, scores{quality,</text>
+<text x="588.0" y="521.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">  engineering, capacity,</text>
+<text x="588.0" y="535.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">  financial, esg}, evidence[]</text>
+<rect x="790" y="470" width="190" height="88" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="790" y="470" width="190" height="22" rx="6" fill="#c05621"/>
+<text x="798.0" y="486.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">allocations (production)</text>
+<text x="798.0" y="507.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">commodity, plantId, buyerId,</text>
+<text x="798.0" y="521.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">managerId, qualityId,</text>
+<text x="798.0" y="535.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">version, validFrom/To,</text>
+<text x="798.0" y="549.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">status (change = approval)</text>
+<rect x="580" y="580" width="400" height="60" rx="6" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="580" y="580" width="400" height="22" rx="6" fill="#c05621"/>
+<text x="588.0" y="596.0" font-size="12.5" font-weight="bold" text-anchor="start" fill="#ffffff">integrationCalls, plants (production)</text>
+<text x="588.0" y="617.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">integrationCalls: system, op, user, duration, status (logged access)</text>
+<text x="588.0" y="631.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">plants: timeZone, holiday calendar (working-day maths)</text>
+<path d="M290.0,260.0 L250.0,140.0" fill="none" stroke="#718096" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<path d="M250.0,215.0 L250.0,150.0" fill="none" stroke="#718096" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<path d="M415.0,230.0 L415.0,200.0" fill="none" stroke="#718096" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<path d="M540.0,260.0 L580.0,140.0" fill="none" stroke="#718096" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<path d="M675.0,200.0 L675.0,160.0" fill="none" stroke="#718096" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<path d="M415.0,400.0 L415.0,360.0" fill="none" stroke="#718096" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<path d="M580.0,380.0 L540.0,420.0" fill="none" stroke="#718096" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<path d="M290.0,120.0 L250.0,340.0" fill="none" stroke="#718096" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<text x="20.0" y="680.0" font-size="11" font-weight="normal" text-anchor="start" fill="#4a5568">Arrows: reference by ObjectId (child -&gt; parent). Embedded: sites, contacts, bidList, partsSnapshot, splits, extraction, result, corrections, review.</text>
+<text x="20.0" y="698.0" font-size="11" font-weight="normal" text-anchor="start" fill="#4a5568">Reasoning: embed what is read with the parent and bounded in size; reference what grows without limit or has its own access rules.</text>
+<text x="20.0" y="716.0" font-size="11" font-weight="normal" text-anchor="start" fill="#4a5568">Every supplier-owned document carries supplierId, so one filter enforces isolation on every query (see section 6).</text>
+<rect x="20" y="730" width="26" height="14" rx="3" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="54.0" y="741.0" font-size="11" font-weight="normal" text-anchor="start" fill="#1a202c">Built in Part C</text>
+<rect x="220" y="730" width="26" height="14" rx="3" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="254.0" y="741.0" font-size="11" font-weight="normal" text-anchor="start" fill="#1a202c">Production design only</text></svg>

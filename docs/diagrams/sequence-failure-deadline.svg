@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 473" width="1000" height="473" font-family="Segoe UI, Arial, Helvetica, sans-serif"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2d3748"/></marker><marker id="arrs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2d3748"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#2d3748" stroke-width="1.5"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><text x="500.0" y="24.0" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a202c">Second failure: the deadline passes while a supplier is still uploading</text>
+<rect x="34.0" y="40" width="112" height="42" rx="5" fill="#ffffff" stroke="#1a202c" stroke-width="1.4"/>
+<text x="90.0" y="57.0" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a202c">Supplier on</text>
+<text x="90.0" y="70.0" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a202c">slow link</text>
+<line x1="90.0" y1="82" x2="90.0" y2="453.5" stroke="#a0aec0" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="246.0" y="40" width="112" height="42" rx="5" fill="#fff6ea" stroke="#c05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="302.0" y="57.0" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a202c">Edge proxy</text>
+<line x1="302.0" y1="82" x2="302.0" y2="453.5" stroke="#a0aec0" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="458.0" y="40" width="112" height="42" rx="5" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="514.0" y="57.0" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a202c">Express API</text>
+<line x1="514.0" y1="82" x2="514.0" y2="453.5" stroke="#a0aec0" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="670.0" y="40" width="112" height="42" rx="5" fill="#eaf7ee" stroke="#2f855a" stroke-width="1.4"/>
+<text x="726.0" y="57.0" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a202c">MongoDB</text>
+<line x1="726.0" y1="82" x2="726.0" y2="453.5" stroke="#a0aec0" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="882.0" y="40" width="112" height="42" rx="5" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="938.0" y="57.0" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a202c">Job worker</text>
+<line x1="938.0" y1="82" x2="938.0" y2="453.5" stroke="#a0aec0" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="10" y="104" width="980" height="20" fill="#edf2f7"/>
+<text x="18.0" y="118.0" font-size="11.5" font-weight="bold" text-anchor="start" fill="#2d3748">Part C behaviour (built): on time = accepted before deadlineAt</text>
+<line x1="90.0" y1="152.5" x2="510.0" y2="152.5" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="98.0" y="146.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">17:58 starts a 25 MB upload (2 Mbps link, ~100 s)</text>
+<line x1="938.0" y1="183.0" x2="730.0" y2="183.0" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="734.0" y="176.5" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">18:00 rfq.close: sent -&gt; closed</text>
+<path d="M514.0,211.5 h28 v14 h-28" fill="none" stroke="#2d3748" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="520.0" y="207.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">18:00:40 upload finishes; guard re-run inside the transaction: now &gt;= deadlineAt</text>
+<line x1="514.0" y1="254.0" x2="94.0" y2="254.0" stroke="#c53030" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<text x="98.0" y="247.5" font-size="10.5" font-weight="normal" text-anchor="start" fill="#c53030">409 RFQ_CLOSED; partial file deleted; nothing written</text>
+<rect x="10" y="272.0" width="980" height="20" fill="#edf2f7"/>
+<text x="18.0" y="286.0" font-size="11.5" font-weight="bold" text-anchor="start" fill="#2d3748">Production design: resumable upload session, fair to slow links</text>
+<line x1="90.0" y1="320.5" x2="510.0" y2="320.5" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="98.0" y="314.0" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">17:58 POST /upload-sessions -&gt; sessionId, startedAt=17:58 (audited)</text>
+<line x1="90.0" y1="351.0" x2="298.0" y2="351.0" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="98.0" y="344.5" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">PATCH chunks (tus protocol, 5 MB chunks, resume after a dropped link)</text>
+<line x1="514.0" y1="381.5" x2="722.0" y2="381.5" stroke="#2d3748" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="718.0" y="375.0" font-size="10.5" font-weight="normal" text-anchor="end" fill="#1a202c">18:00:40 complete: accepted because startedAt &lt; deadline and completed &lt; deadline + 15 min grace</text>
+<rect x="295.32000000000005" y="397.5" width="649.3599999999999" height="40" rx="3" fill="#fefcbf" stroke="#b7791f" stroke-width="0.8"/>
+<text x="303.3" y="410.5" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">quoteVersions.submittedAt = 18:00:40, sessionStartedAt = 17:58, lateByGrace = true (shown to the buyer).</text>
+<text x="303.3" y="423.5" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1a202c">Grace length is an RFQ setting the buyer sees; sessions opened after the deadline are refused.</text></svg>
